@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<!-- Encabezado -->
+
+<div class="mb-5">
+
+    <h1 class="display-6 fw-bold">
+
+        <i class="bi bi-speedometer2 text-primary"></i>
+
+        Dashboard
+
+    </h1>
+
+    <p class="text-muted">
+
+        Visualización general del comportamiento de los clientes de Olist.
+
+    </p>
+
+</div>
+
+<!-- Cards -->
+
+<div class="row g-4 mb-5">
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card h-100">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-people-fill fs-1 text-primary"></i>
+
+                <h6 class="mt-3">Clientes</h6>
+
+                <div class="numero">
+
+                    {{ "{:,}".format(clientes) }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card h-100">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-geo-alt-fill fs-1 text-success"></i>
+
+                <h6 class="mt-3">Ciudades</h6>
+
+                <div class="numero">
+
+                    {{ ciudades }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card h-100">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-map-fill fs-1 text-warning"></i>
+
+                <h6 class="mt-3">Estados</h6>
+
+                <div class="numero">
+
+                    {{ estados }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+
+        <div class="card h-100">
+
+            <div class="card-body text-center">
+
+                <i class="bi bi-graph-up-arrow fs-1 text-danger"></i>
+
+                <h6 class="mt-3">Promedio por Ciudad</h6>
+
+                <div class="numero">
+
+                    {{ promedio }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MAPA -->
+
+<div class="card shadow-sm mb-5">
+
+    <div class="card-header fw-semibold">
+
+        <i class="bi bi-globe-americas"></i>
+
+        Clientes por Ciudad
+
+    </div>
+
+    <div class="card-body">
+
+        {{ mapa|safe }}
+
+    </div>
+
+</div>
+
+<!-- Gráficos -->
+
+<div class="row g-4">
+
+    <div class="col-lg-6">
+
+        <div class="card shadow-sm">
+
+            <div class="card-header fw-semibold">
+
+                <i class="bi bi-bar-chart-fill"></i>
+
+                Top 10 Ciudades
+
+            </div>
+
+            <div class="card-body">
+
+                {{ top|safe }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-6">
+
+        <div class="card shadow-sm">
+
+            <div class="card-header fw-semibold">
+
+                <i class="bi bi-map"></i>
+
+                Clientes por Estado
+
+            </div>
+
+            <div class="card-body">
+
+                {{ graf_estado|safe }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

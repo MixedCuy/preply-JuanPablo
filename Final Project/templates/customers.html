@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+
+{% block title %}
+Clientes
+{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+<i class="bi bi-people-fill"></i>
+
+Clientes
+
+</h2>
+
+<!-- Buscador -->
+
+<div class="card mb-4">
+
+<div class="card-body">
+
+<form method="GET">
+
+<div class="row">
+
+<div class="col-md-4">
+
+<input
+class="form-control"
+name="city"
+placeholder="Buscar ciudad"
+value="{{ ciudad }}">
+
+</div>
+
+<div class="col-md-2">
+
+<input
+class="form-control"
+name="state"
+placeholder="Estado"
+value="{{ estado }}">
+
+</div>
+
+<div class="col-md-2">
+
+<button class="btn btn-primary w-100">
+
+Buscar
+
+</button>
+
+</div>
+
+<div class="col-md-4 text-end">
+
+<button
+type="button"
+class="btn btn-success"
+data-bs-toggle="modal"
+data-bs-target="#nuevoCliente">
+
+Nuevo Cliente
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- Tabla -->
+
+<div class="card">
+
+<div class="card-body">
+
+<table class="table table-hover">
+
+<thead>
+
+<tr>
+
+    <th style="width:25%">UUID</th>
+
+    <th>Ciudad</th>
+
+    <th>Estado</th>
+
+    <th>ZIP</th>
+
+    <th class="text-center">Acciones</th>
+
+</tr>
+
+</thead>
+<tbody>
+
+{% for c in clientes %}
+
+<tr>
+
+    <td>
+        <code>{{ c.customer_unique_id }}</code>
+    </td>
+
+    <td>{{ c.customer_city|title }}</td>
+
+    <td>
+        <span class="badge bg-primary">
+            {{ c.customer_state }}
+        </span>
+    </td>
+
+    <td>{{ c.customer_zip_code_prefix }}</td>
+
+    <td class="text-center">
+
+        <button
+            class="btn btn-sm btn-outline-danger"
+
+            data-bs-toggle="modal"
+
+            data-bs-target="#deleteModal"
+
+            data-id="{{ c.customer_id }}">
+
+            <i class="bi bi-trash"></i>
+
+            </button>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- Modal -->
+
+<div class="modal fade" id="nuevoCliente">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+<form action="{{ url_for('add_customer') }}" method="POST">
+
+<div class="modal-header">
+
+<h5>Nuevo Cliente</h5>
+
+</div>
+
+<div class="modal-body">
+
+<label>ZIP</label>
+
+<input
+class="form-control mb-3"
+name="zip"
+required>
+
+<label>Ciudad</label>
+
+<input
+class="form-control mb-3"
+name="city"
+required>
+
+<label>Estado</label>
+
+<input
+class="form-control"
+name="state"
+maxlength="2"
+required>
+
+</div>
+
+<div class="modal-footer">
+
+<button
+class="btn btn-secondary"
+data-bs-dismiss="modal">
+
+Cancelar
+
+</button>
+
+<button
+class="btn btn-success">
+
+Guardar
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Modal Eliminar -->
+
+<div class="modal fade" id="deleteModal" tabindex="-1">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+<div class="modal-header bg-danger text-white">
+
+<h5 class="modal-title">
+
+<i class="bi bi-trash"></i>
+
+Eliminar Cliente
+
+</h5>
+
+<button
+type="button"
+class="btn-close btn-close-white"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<p>
+
+¿Está seguro de eliminar el cliente con ID:
+
+</p>
+
+<p>
+
+<strong id="customerId"></strong>
+
+</p>
+
+<p class="text-danger">
+
+Esta acción no se puede deshacer.
+
+</p>
+
+</div>
+
+<div class="modal-footer">
+
+<button
+class="btn btn-secondary"
+data-bs-dismiss="modal">
+
+Cancelar
+
+</button>
+
+<a
+id="btnDelete"
+
+class="btn btn-danger">
+
+Eliminar
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const deleteModal = document.getElementById("deleteModal")
+
+deleteModal.addEventListener("show.bs.modal", function(event){
+
+    const button = event.relatedTarget
+
+    const id = button.getAttribute("data-id")
+
+    document.getElementById("customerId").textContent = id
+
+    document.getElementById("btnDelete").href =
+        "/customers/delete/" + id
+
+})
+
+</script>
+{% endblock %}
