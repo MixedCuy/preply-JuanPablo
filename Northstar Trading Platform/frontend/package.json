@@ -1,0 +1,9 @@
+{
+  "name": "trading-platform-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {"dev":"vite --host 0.0.0.0", "build":"tsc -b && vite build", "lint":"eslint ."},
+  "dependencies": {"@tanstack/react-query":"5.75.5", "axios":"1.21.0", "lucide-react":"0.511.0", "plotly.js":"4.1.2", "react":"19.1.0", "react-dom":"19.1.0", "react-plotly.js":"2.6.0"},
+  "devDependencies": {"@eslint/js":"9.27.0", "@types/plotly.js":"2.35.2", "@types/react":"19.1.6", "@types/react-dom":"19.1.6", "@vitejs/plugin-react":"4.4.1", "eslint":"9.27.0", "eslint-plugin-react-hooks":"5.2.0", "eslint-plugin-react-refresh":"0.4.20", "globals":"16.2.0", "typescript":"5.8.3", "typescript-eslint":"8.32.1", "vite":"6.4.5"}
+}
