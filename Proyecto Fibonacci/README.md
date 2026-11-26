@@ -1,6 +1,4 @@
-## 📝 README.md Sugerido para tu GitHub
-
-*Copia el contenido de abajo para el archivo `README.md` de tu repositorio de GitHub:*
+## 📝 README.md
 
 ```markdown
 # Optimización Algorítmica: Generador Interactivo de Fibonacci en Python
