@@ -8,27 +8,6 @@ Este repositorio contiene un script sencillo e interactivo en Python diseñado p
 - **Control de Flujo:** Utiliza bucles estructurados (`for`) para manejar dinámicamente cualquier cantidad de datos de entrada.
 - **Salida Formateada:** Muestra de forma limpia la suma total y el promedio final redondeado a dos decimales.
 
-## 🚀 Instrucciones de Uso
-
-### Prerrequisitos
-
-Tener instalado Python 3.x en tu sistema local.
-
-### Ejecución
-
-1. Descarga o clona este repositorio:
-   ```bash
-   git clone https://github.com/tu-usuario/calculadora-promedios.git
-   ```
-2. Accede al directorio del proyecto:
-   ```bash
-   cd calculadora-promedios
-   ```
-3. Ejecuta el script de Python:
-   ```bash
-   python script.py
-   ```
-
 ## 📝 Ejemplo de Consola
 
 ```text
